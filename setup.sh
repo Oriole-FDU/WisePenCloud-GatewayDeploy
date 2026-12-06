@@ -581,6 +581,8 @@ register_route 801 "system-service" "/system/*" "wisepen-system-service"
 
 register_route 901 "web-app-service" "/singleHtmlPage/*" "wisepen-web-app-service"
 
+register_route 903 "questionnaire-service" "/questionnaire/*" "wisepen-questionnaire-service"
+
 # 沙箱浏览器 CDP
 WS_CDP_CONFIG='{"enable_websocket": true}'
 register_route 1101 "sandbox-browser-cdp" "/sandbox/browser/cdp" "wisepen-sandbox-service" "$WS_CDP_CONFIG"
