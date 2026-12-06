@@ -20,7 +20,6 @@ pipeline {
         booleanParam(name: 'DEPLOY_AI_ASSET_ROUTE', defaultValue: true, description: '是否注册 AI Asset 微服务路由')
         booleanParam(name: 'DEPLOY_DOCUMENT_ROUTE', defaultValue: true, description: '是否注册文档微服务路由')
         booleanParam(name: 'DEPLOY_NOTE_ROUTE', defaultValue: true, description: '是否注册笔记及协作微服务路由')
-        booleanParam(name: 'DEPLOY_QUESTIONNAIRE_ROUTE', defaultValue: true, description: '是否注册问卷微服务路由')
         booleanParam(name: 'DEPLOY_FRONTEND_ROUTE', defaultValue: false, description: '是否注册前端容器路由（OSS 部署时关闭）')
         string(name: 'FRONTEND_HOST', defaultValue: '', description: '前端服务 IP/Host。DEPLOY_FRONTEND_ROUTE 勾选时必填，留空则跳过注册前端路由。')
         string(name: 'FRONTEND_PORT', defaultValue: '80', description: '前端服务端口。')
@@ -105,7 +104,6 @@ pipeline {
                             "DEPLOY_AI_ASSET_ROUTE=${params.DEPLOY_AI_ASSET_ROUTE}",
                             "DEPLOY_DOCUMENT_ROUTE=${params.DEPLOY_DOCUMENT_ROUTE}",
                             "DEPLOY_NOTE_ROUTE=${params.DEPLOY_NOTE_ROUTE}",
-                            "DEPLOY_QUESTIONNAIRE_ROUTE=${params.DEPLOY_QUESTIONNAIRE_ROUTE}",
                             "FRONTEND_HOST=${params.DEPLOY_FRONTEND_ROUTE ? params.FRONTEND_HOST.trim() : ''}",
                             "FRONTEND_PORT=${params.FRONTEND_PORT}",
                             "DEPLOY_MCP_OAUTH_ROUTE=${params.DEPLOY_MCP_OAUTH_ROUTE}",
