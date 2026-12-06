@@ -55,6 +55,7 @@ DEPLOY_DOCS_ROUTE=${DEPLOY_DOCS_ROUTE:-false}
 DEPLOY_AI_ASSET_ROUTE=${DEPLOY_AI_ASSET_ROUTE:-true}
 DEPLOY_DOCUMENT_ROUTE=${DEPLOY_DOCUMENT_ROUTE:-true}
 DEPLOY_NOTE_ROUTE=${DEPLOY_NOTE_ROUTE:-true}
+DEPLOY_QUESTIONNAIRE_ROUTE=${DEPLOY_QUESTIONNAIRE_ROUTE:-true}
 
 # 前端静态站点 upstream
 # FRONTEND_HOST 留空时不注册 frontend 兜底路由
@@ -584,6 +585,12 @@ register_route 901 "web-app-service" "/singleHtmlPage/*" "wisepen-web-app-servic
 # 沙箱浏览器 CDP
 WS_CDP_CONFIG='{"enable_websocket": true}'
 register_route 1101 "sandbox-browser-cdp" "/sandbox/browser/cdp" "wisepen-sandbox-service" "$WS_CDP_CONFIG"
+
+if [ "$DEPLOY_QUESTIONNAIRE_ROUTE" = "true" ]; then
+    register_route 903 "questionnaire-service" "/questionnaire/*" "wisepen-questionnaire-service"
+else
+    delete_route 903 "questionnaire-service"
+fi
 
 # 注册前端服务
 register_frontend_route 3 '["/assets/*","/*"]'
